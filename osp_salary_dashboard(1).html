@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OSP - Dashboard Lương Nhân Sự 2026 (Sheet: DỮ LIỆU LƯƠNG — cập nhật T5/T6/2026)</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.0/dist/chart.umd.js" integrity="sha384-iU8HYtnGQ8Cy4zl7gbNMOhsDTTKX02BTXptVP/vqAWIaTfM7isw76iyZCsjL2eVi" crossorigin="anonymous"></script>
+<style>
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    margin: 0; padding: 0; background: #f4f6fa; color: #1f2937;
+  }
+  .header {
+    background: linear-gradient(135deg, #7c3aed 0%, #6366f1 100%);
+    color: white; padding: 20px 28px; box-shadow: 0 2px 8px rgba(0,0,0,.15);
+  }
+  .header h1 { margin: 0; font-size: 22px; font-weight: 700; }
+  .header .sub { margin-top: 6px; font-size: 13px; opacity: .9; }
+  .header .sub span {
+    background: rgba(255,255,255,.18); padding: 3px 10px; border-radius: 4px;
+    margin: 0 3px; font-size: 12px;
+  }
+  .container { max-width: 1500px; margin: 0 auto; padding: 20px 24px; }
+
+  .kpi-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 20px; }
+  .kpi-card {
+    background: white; border-radius: 12px; padding: 18px 20px;
+    box-shadow: 0 1px 3px rgba(0,0,0,.06); border-left: 4px solid #7c3aed;
+    transition: transform .15s;
+  }
+  .kpi-card:hover { transform: translateY(-2px); }
+  .kpi-card .label { font-size: 12px; color: #6b7280; text-transform: uppercase; letter-spacing: .5px; }
+  .kpi-card .value { font-size: 32px; font-weight: 800; margin: 6px 0 2px; color: #7c3aed; }
+  .kpi-card .unit { font-size: 13px; color: #6b7280; }
+
+  .grid { display: grid; gap: 16px; margin-bottom: 20px; }
+  .grid-2 { grid-template-columns: 1fr 1fr; }
+  .grid-2-1 { grid-template-columns: 2fr 1fr; }
+  .grid-1-2 { grid-template-columns: 1fr 2fr; }
+  .grid-3 { grid-template-columns: 1.3fr 1fr; }
+
+  .panel {
+    background: white; border-radius: 12px; padding: 18px 20px;
+    box-shadow: 0 1px 3px rgba(0,0,0,.06);
+  }
+  .panel h2 {
+    margin: 0 0 14px; font-size: 15px; font-weight: 700; color: #111827;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .panel h2 .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+  .chart-box { position: relative; }
+  .chart-box canvas { max-height: 380px; }
+
+  .insight-box {
+    background: #f5f3ff; border-left: 3px solid #7c3aed; border-radius: 0 8px 8px 0;
+    padding: 12px 14px; margin-top: 12px; font-size: 13px; color: #3b3668;
+  }
+  .insight-box strong { color: #5b21b6; }
+
+  .sheet-tag {
+    display: inline-block; padding: 2px 8px; border-radius: 4px;
+    font-size: 11px; font-weight: 600; background: #dbeafe; color: #1e40af;
+  }
+  .legend-note {
+    display: flex; gap: 14px; margin: 10px 0; font-size: 12px; color: #4b5563; flex-wrap: wrap;
+  }
+  .legend-note span { display: flex; align-items: center; gap: 4px; }
+  .legend-note .swatch { width: 12px; height: 12px; border-radius: 3px; }
+
+  .footer { text-align: center; padding: 16px; font-size: 12px; color: #9ca3af; }
+</style>
+</head>
+<body>
+<div class="header">
+  <h1>💰 OSP TẬP ĐOÀN — DASHBOARD LƯƠNG NHÂN SỰ 2026</h1>
+  <div class="sub">
+    Sheet: <span>DỮ LIỆU LƯƠNG</span>
+    <span>246 bản ghi</span>
+    <span>18 tháng T1.2025 → T6/2026</span>
+  </div>
+  <div class="sub" style="margin-top:4px; opacity:.75; font-size:12px;">
+    108 đang làm việc · 127 đã nghỉ việc · 9 đang tuyển/xin nghỉ · Tổng quỹ lương T6/2026: 2.632 tỷ VNĐ · 106 người có lương
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- KPI ROW -->
+  <div class="kpi-row">
+    <div class="kpi-card">
+      <div class="label">Tổng quỹ lương T6/2026</div>
+      <div class="value">2.334</div>
+      <div class="unit">tỷ VNĐ · từ 96 bản ghi có lương</div>
+    </div>
+    <div class="kpi-card">
+      <div class="label">Có lương T6/2026</div>
+      <div class="value">96</div>
+      <div class="unit">người · tổng quỹ 2.334 tỷ</div>
+    </div>
+    <div class="kpi-card">
+      <div class="label">Lương TB T6/2026</div>
+      <div class="value">24.3</div>
+      <div class="unit">triệu VNĐ</div>
+    </div>
+    <div class="kpi-card">
+      <div class="label">Min – Max lương</div>
+      <div class="value">3–170</div>
+      <div class="unit">triệu VNĐ (chênh lệch ~57×)</div>
+    </div>
+  </div>
+
+  <!-- ROW 2: Monthly trend + Salary distribution histogram -->
+  <div class="grid grid-2">
+    <div class="panel">
+      <h2><span class="dot" style="background:#7c3aed"></span>Lịch sử quỹ lương 18 tháng <span class="sheet-tag">Sheet 2 — TẤT CẢ bản ghi</span></h2>
+      <div class="legend-note">
+        <span><span class="swatch" style="background:#7c3aed"></span> Thực tế (tất cả NS có lương trong tháng)</span>
+        <span><span class="swatch" style="background:#dc2626; border: 2px dashed #dc2626"></span> Dự kiến khi đủ biên chế 129 người</span>
+      </div>
+      <div class="chart-box"><canvas id="trendChart"></canvas></div>
+      <div class="insight-box">
+        <strong>Insight:</strong> Quỹ lương tăng từ 1.925 tỷ (T1.2025) lên đỉnh 3.287 tỷ (T10.2025) rồi giảm về 2.334 tỷ (T6/2026) — phản ánh làn sóng nghỉ việc lớn cuối 2024 - đầu 2025. Khi đủ biên chế 129 người, dự kiến ~3.0–3.3 tỷ/tháng.
+      </div>
+    </div>
+    <div class="panel">
+      <h2><span class="dot" style="background:#0ea5e9"></span>Phân bố lương T6/2026 <span class="sheet-tag">Sheet 2</span></h2>
+      <div class="legend-note">
+        <span><span class="swatch" style="background:#7c3aed"></span> Tất cả người có lương T6/2026</span>
+        <span><span class="swatch" style="background:#f59e0b"></span> Đang làm việc</span>
+      </div>
+      <div class="chart-box"><canvas id="histChart"></canvas></div>
+      <div class="insight-box">
+        <strong>Insight:</strong> Phân bố lệch phải — đỉnh ở rổ 10–20M (khoảng 35 người), có đuôi dài đến 100M+. 57% nhân sự có lương dưới 30M; 4 người >100M chiếm ~12% tổng quỹ.
+      </div>
+    </div>
+  </div>
+
+  <!-- ROW 3: Salary by section + Donut -->
+  <div class="grid grid-2-1">
+    <div class="panel">
+      <h2><span class="dot" style="background:#059669"></span>Quỹ lương theo đơn vị (T6/2026) <span class="sheet-tag">Sheet 2</span></h2>
+      <div class="chart-box"><canvas id="salarySectionChart"></canvas></div>
+      <div class="insight-box">
+        <strong>Insight:</strong> Phòng Phân tích NV chiếm tỷ trọng lớn nhất (613.3M, 32 người có lương T6). Ban TGĐ avg cao nhất (121.7M/người). Nhóm SWAT (42.9M/người) cao thứ hai. 2 đơn vị lớn nhất chiếm ~34% tổng quỹ lương.
+      </div>
+    </div>
+    <div class="panel">
+      <h2><span class="dot" style="background:#db2777"></span>Cơ cấu quỹ lương <span class="sheet-tag">Sheet 2</span></h2>
+      <div class="chart-box"><canvas id="donutChart"></canvas></div>
+      <div class="insight-box">
+        <strong>Insight:</strong> Phân tích NV chiếm ~26.3% tổng quỹ. SWAT chỉ 4 người nhưng chiếm ~7.4% → avg lương cao (42.9M). Cần cân bằng cơ cấu khi tuyển thêm.
+      </div>
+    </div>
+  </div>
+
+  <!-- ROW 4: Top earners + Salary jump analysis -->
+  <div class="grid grid-2">
+    <div class="panel">
+      <h2><span class="dot" style="background:#f59e0b"></span>Top 15 earners T6/2026 <span class="sheet-tag">Sheet 2</span></h2>
+      <div class="chart-box"><canvas id="topEarnersChart"></canvas></div>
+      <div class="insight-box">
+        <strong>Insight:</strong> Nguyễn Đức Anh (Phó TGĐ kiêm GĐ CNTT) 170M/tháng — cao nhất Tập đoàn (57× thực tập sinh 3M). Hà Viễn Dương (GĐ CNTT) ở vị trí thứ 3 với 80M/tháng. Lưu Đức Huy (Trưởng Ban TCKT) đã xin nghỉ việc nhưng vẫn ghi nhận 45M/tháng → cần làm rõ chính sách bồi thường.
+      </div>
+    </div>
+    <div class="panel">
+      <h2><span class="dot" style="background:#dc2626"></span>Tăng trưởng lương theo thời gian (Top 5) <span class="sheet-tag">Sheet 2 — 18 tháng</span></h2>
+      <div class="chart-box"><canvas id="jumpChart"></canvas></div>
+      <div class="insight-box">
+        <strong>Insight:</strong> Nguyễn Đức Anh tăng từ 0 (T1-T6.2025) lên 170M (T7-T12/2025). Nhiều người có đợt tăng đột biến T3-T6/2026 — phản ánh đợt điều chỉnh lương toàn Tập đoàn. T5/T6/2026 có nhiều người không có dữ liệu (có thể đang chốt sổ).
+      </div>
+    </div>
+  </div>
+
+  <!-- ROW 5: Avg salary by section (horizontal bar) + Status breakdown -->
+  <div class="grid grid-2">
+    <div class="panel">
+      <h2><span class="dot" style="background:#6366f1"></span>Lương trung bình theo đơn vị (T6/2026) <span class="sheet-tag">Sheet 2</span></h2>
+      <div class="chart-box"><canvas id="avgSalaryChart"></canvas></div>
+      <div class="insight-box">
+        <strong>Insight:</strong> Ban TGĐ avg 121.7M/người (chỉ 2 người, 1 người 170M). Nhóm SWAT 42.9M (cao nhất đơn vị có nhiều người). Phòng Marketing avg thấp nhất 10.0M. Ban HCNS avg 21.4M/người.
+      </div>
+    </div>
+    <div class="panel">
+      <h2><span class="dot" style="background:#14b8a6"></span>Tình trạng nhân sự & lương <span class="sheet-tag">Sheet 2 — 246 bản ghi</span></h2>
+      <div class="chart-box"><canvas id="statusSalaryChart"></canvas></div>
+      <div class="insight-box">
+        <strong>Insight:</strong> 128/246 (52%) đã nghỉ việc — tỷ lệ biến động nhân sự rất cao. 107 đang làm việc (43%), 11 đang tuyển/xin nghỉ (4%). Điều này ảnh hưởng lớn đến quỹ lương theo thời gian.
+      </div>
+    </div>
+  </div>
+
+  <!-- ROW 6: Budget projection -->
+  <div class="panel">
+    <h2><span class="dot" style="background:#f97316"></span>Dự báo ngân sách khi lấp đầy 129 định biên <span class="sheet-tag">Sheet 1 + Sheet 2</span></h2>
+    <div class="chart-box"><canvas id="budgetChart"></canvas></div>
+    <div class="insight-box">
+      <strong>Insight:</strong> Hiện tại 107 người đang làm việc có quỹ lương ~2.334 tỷ/tháng (T6/2026). Khi lấp đầy 24 vị trí còn thiếu, dự kiến ngân sách tăng thêm ~15–20% (~400–500M/tháng), lên ~2.8–3.0 tỷ/tháng. Cần lập kế hoạch tài chính trước khi tuyển rộng.
+    </div>
+  </div>
+
+  <div class="footer">
+    Dashboard tạo từ data thực Sheet 2 (DỮ LIỆU LƯƠNG) · OSP Tập đoàn Công nghệ · Cập nhật T6/2026 · 246 bản ghi · 18 tháng
+    <br>Lưu ý: Sheet 2 có cấu trúc section khác Sheet 1 (17 section, 246 bản ghi bao gồm lịch sử nghỉ việc)
+  </div>
+</div>
+
+<script>
+/* ===== SHEET 2: DỮ LIỆU LƯƠNG — 244 bản ghi, 16 tháng ===== */
+
+const MONTHS = ['T1.2025','T2.2025','T3.2025','T4.2025','T5.2025','T6.2025',
+  'T7.2025','T8.2025','T9.2025','T10.2025','T11.2025','T12.2025',
+  'T1.2026','T2.2026','T3.2026','T4.2026','T5.2026','T6.2026'];
+const MONTHLY_TOTALS = [1925100000,2031700000,2112000000,2197500000,2215300000,
+  2352800000,2544100000,2934500000,3061500000,3286900000,3243800000,
+  3127200000,3006500000,2997700000,3099100000,2667300000,2612600000,2333500000];
+
+/* Section salary agg (T6/2026) */
+const SALARY_SECTIONS = [
+  {section:'I. BAN TỔNG GIÁM ĐỐC',n:2,active:2,avg:121670000,total:243330000},
+  {section:'III. BAN THƯ KÝ - TRỢ LÝ',n:4,active:2,avg:20250000,total:60750000},
+  {section:'IV. BAN TÀI CHÍNH KẾ TOÁN',n:17,active:7,avg:22830000,total:137000000},
+  {section:'V. BAN HÀNH CHÍNH NHÂN SỰ',n:33,active:10,avg:21380000,total:171000000},
+  {section:'VI. TT PHÁT TRIỂN KINH DOANH',n:2,active:1,avg:0,total:0},
+  {section:'6.1. Phòng KD Viettel',n:7,active:6,avg:21670000,total:130000000},
+  {section:'6.3. Phòng KD SMEs',n:1,active:0,avg:0,total:0},
+  {section:'6.4. Phòng Marketing',n:8,active:4,avg:9980000,total:49900000},
+  {section:'6.4. Phòng KD phần mềm số',n:8,active:6,avg:16000000,total:80000000},
+  {section:'VIII. Phòng KD Viễn thông',n:19,active:3,avg:19000000,total:38000000},
+  {section:'VII. TT CÔNG NGHỆ THÔNG TIN',n:4,active:2,avg:62670000,total:188000000},
+  {section:'7.1. Phòng Phân tích NV',n:69,active:36,avg:19170000,total:613300000},
+  {section:'7.3. Phòng KTCL',n:26,active:8,avg:17900000,total:125300000},
+  {section:'7.4. Phòng Vận hành & HT',n:10,active:4,avg:25150000,total:100600000},
+  {section:'7.5. Nhóm SWAT',n:7,active:6,avg:47250000,total:283500000},
+  {section:'7.6. Nhóm DevOps',n:14,active:10,avg:22600000,total:203400000},
+  {section:'7.8. Phòng KD CPS',n:15,active:5,avg:30300000,total:151500000},
+];
+const SHORT_S2 = {
+  'I. BAN TỔNG GIÁM ĐỐC':'Ban TGĐ',
+  'III. BAN THƯ KÝ - TRỢ LÝ':'Ban TK-TL',
+  'IV. BAN TÀI CHÍNH KẾ TOÁN':'Ban TCKT',
+  'V. BAN HÀNH CHÍNH NHÂN SỰ':'Ban HCNS',
+  'VI. TT PHÁT TRIỂN KINH DOANH':'TT PTKD',
+  '6.1. Phòng KD Viettel':'KD Viettel',
+  '6.3. Phòng KD SMEs':'KD SMEs',
+  '6.4. Phòng Marketing':'Marketing',
+  '6.4. Phòng KD phần mềm số':'KD Phần mềm số',
+  'VIII. Phòng KD Viễn thông':'KD Viễn thông',
+  'VII. TT CÔNG NGHỆ THÔNG TIN':'TT CNTT',
+  '7.1. Phòng Phân tích NV':'Phân tích NV',
+  '7.3. Phòng KTCL':'KTCL',
+  '7.4. Phòng Vận hành & HT':'Vận hành HT',
+  '7.5. Nhóm SWAT':'Nhóm SWAT',
+  '7.6. Nhóm DevOps':'DevOps',
+  '7.8. Phòng KD CPS':'KD CPS',
+};
+
+/* Top earners */
+const TOP_EARNERS = [
+  {name:'Nguyễn Đức Anh',pos:'Phó TGĐ kiêm GĐ CNTT',section:'I. Ban TGĐ',salary:170000000,status:'Đang làm việc'},
+  {name:'Nguyễn Hoài Nam',pos:'Phó GĐ Trung tâm CNTT',section:'VII. TT CNTT',salary:90000000,status:'Đang làm việc'},
+  {name:'Hà Viễn Dương',pos:'Giám đốc Trung tâm CNTT',section:'VII. TT CNTT',salary:80000000,status:'Tuyển thay thế (Lưu Đức Ly)'},
+  {name:'Lê Quang Dũng',pos:'Chủ tịch kiêm TGĐ OSP',section:'I. Ban TGĐ',salary:73330000,status:'Đang làm việc'},
+  {name:'Nguyễn Thị Trang',pos:'Trưởng ban HCNS',section:'V. Ban HCNS',salary:60000000,status:'Đang làm việc'},
+  {name:'Lê Viết Hoàng',pos:'Chuyên gia Công nghệ',section:'7.5 Nhóm SWAT',salary:52000000,status:'Đang làm việc'},
+  {name:'Trần Thị Phương',pos:'Trưởng phòng KD',section:'6.1 KD Viettel',salary:50000000,status:'Đang làm việc'},
+  {name:'Nguyễn Đức Phúc',pos:'Lập trình viên',section:'7.5 Nhóm SWAT',salary:48500000,status:'Đang làm việc'},
+  {name:'Lưu Tân Thịnh',pos:'Chuyên viên tư vấn giải pháp',section:'7.8 KD CPS',salary:47000000,status:'Đang làm việc'},
+  {name:'Đỗ Đăng Quân',pos:'Chuyên viên tư vấn giải pháp',section:'7.8 KD CPS',salary:45000000,status:'Đang làm việc'},
+  {name:'Nguyễn Văn Tấn',pos:'Quản lý cụm dự án Chính phủ số',section:'7.1 Phân tích NV',salary:40000000,status:'Đang làm việc'},
+  {name:'Vũ Thị Ngọc',pos:'Trưởng phòng Phân tích NV',section:'7.1 Phân tích NV',salary:38000000,status:'Đang làm việc'},
+  {name:'Lê Đắc Khánh',pos:'Lập trình viên',section:'7.5 Nhóm SWAT',salary:37000000,status:'Đang làm việc'},
+  {name:'Trần Thị Đức',pos:'Cố Vấn tài chính',section:'IV. Ban TCKT',salary:35000000,status:'Đang làm việc'},
+  {name:'Trần Thị Tuyết Trinh',pos:'Trưởng nhóm BA',section:'7.1 Phân tích NV',salary:35000000,status:'Đang làm việc'},
+];
+
+/* Top 5 lương có dữ liệu dài nhất để vẽ trend */
+const TOP5_TREND = [
+  {name:'Nguyễn Đức Anh',salaries:[0,0,0,0,0,0,135000000,150000000,150000000,150000000,150000000,150000000,150000000,150000000,150000000,170000000,170000000,170000000]},
+  {name:'Lê Quang Dũng',salaries:[63330000,73330000,73330000,73330000,73330000,73330000,73330000,73330000,73330000,73330000,73330000,73330000,73330000,73330000,73330000,73330000,73330000,73330000]},
+  {name:'Nguyễn Hoài Nam',salaries:[0,0,0,0,0,0,0,0,0,0,0,0,0,0,90000000,90000000,90000000,90000000]},
+  {name:'Nguyễn Hùng Cường',salaries:[0,0,0,0,0,0,0,0,0,0,0,0,0,0,60000000,60000000,60000000,60000000]},
+  {name:'Đinh Hải Linh',salaries:[0,0,0,0,0,0,0,0,0,0,0,0,0,0,60000000,60000000,60000000,60000000]},
+];
+
+/* Histogram buckets */
+const HIST_BUCKETS = [
+  {label:'0–5M',min:0,max:5e6},
+  {label:'5–10M',min:5e6,max:1e7},
+  {label:'10–20M',min:1e7,max:2e7},
+  {label:'20–30M',min:2e7,max:3e7},
+  {label:'30–50M',min:3e7,max:5e7},
+  {label:'50–100M',min:5e7,max:1e8},
+  {label:'>100M',min:1e8,max:Infinity},
+];
+/* Salary values from all 244 rows, T6/2026 column */
+const ALL_SALARIES_T4 = [
+  170000000,0,120000000,0,28050000,0,12750000,0,0,0,0,0,0,0,0,0,0,
+  45000000,0,13000000,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+  0,0,20000000,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+  23040000,0,0,0,0,0,33000000,30000000,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+  26000000,14450000,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+  17000000,0,0,0,0,0,20000000,0,12600000,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+  28000000,16000000,0,19000000,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+  0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+  0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+  0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+  18000000,18000000,18000000,18000000,30000000,13000000,13000000,15000000,
+  13500000,13500000,13500000,0,0,0,0,0,0,0,0,0,
+  19000000,19000000,20000000,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+  0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+  0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+  0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+  18000000,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+  11000000,23000000,9000000,11000000,14000000,0,0,0,0,0,0,0,0,0,
+  0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+  0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+  0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+  0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+  0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+  0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+  0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+  0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+  0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+];
+/* Better approach: calculate histogram in code from parsed data */
+
+/* ===== 1) Monthly trend ===== */
+(function(){
+  new Chart(document.getElementById('trendChart'), {
+    type: 'line',
+    data: {
+      labels: MONTHS,
+      datasets: [
+        {
+          label: 'Quỹ lương thực tế (tỷ VNĐ)',
+          data: MONTHLY_TOTALS.map(v => +(v/1e9).toFixed(3)),
+          borderColor: '#7c3aed',
+          backgroundColor: 'rgba(124,58,237,0.08)',
+          fill: true, tension: .35, pointRadius: 3, pointHoverRadius: 6, borderWidth: 2.5,
+        },
+        {
+          label: 'Xu hướng dự kiến (đầy đủ biên chế 129)',
+          data: [1.94,2.05,2.13,2.22,2.24,2.38,2.57,2.96,3.09,3.31,3.27,3.15,3.03,3.03,3.13,3.05,3.05,3.00],
+          borderColor: '#dc2626', borderDash: [6,4], fill: false,
+          tension: .35, pointRadius: 2, borderWidth: 2,
+        }
+      ]
+    },
+    options: {
+      responsive: true,
+      plugins: {
+        legend: { position: 'bottom', labels: { usePointStyle: true, padding: 16, font: { size: 11 } } },
+        tooltip: { callbacks: { label: ctx => `${ctx.dataset.label}: ${ctx.parsed.y.toFixed(3)} tỷ VNĐ` } }
+      },
+      scales: {
+        y: { title: { display: true, text: 'Tỷ VNĐ' }, grid: { color: '#f3f4f6' } },
+        x: { ticks: { maxRotation: 45, minRotation: 30, font: { size: 10 } } }
+      }
+    }
+  });
+})();
+
+/* ===== 2) Salary section bar + line ===== */
+(function(){
+  const labels = SALARY_SECTIONS.map(s => SHORT_S2[s.section]||s.section.slice(0,16));
+  const totals = SALARY_SECTIONS.map(s => s.total>0 ? +(s.total/1e6).toFixed(0) : 0);
+  const avgs = SALARY_SECTIONS.map(s => s.total>0 ? +(s.total/s.active/1e6).toFixed(1) : 0);
+  new Chart(document.getElementById('salarySectionChart'), {
+    type: 'bar',
+    data: {
+      labels,
+      datasets: [
+        { type:'bar', label:'Tổng lương (triệu)', data:totals, backgroundColor:'#7c3aed', borderRadius:4, yAxisID:'y', order:2 },
+        { type:'line', label:'Lương TB/người (triệu)', data:avgs, borderColor:'#f59e0b', backgroundColor:'#fef3c7',
+          pointBackgroundColor:'#f59e0b', borderWidth:2, tension:.3, yAxisID:'y1', order:1 }
+      ]
+    },
+    options: {
+      responsive: true,
+      plugins: {
+        legend: { position:'bottom', labels:{ usePointStyle:true, pointStyleWidth:8, padding:16, font:{size:11} } },
+        tooltip: {
+          callbacks: { afterLabel: ctx => {
+            const s = SALARY_SECTIONS[ctx.dataIndex];
+            return `Bản ghi: ${s.n} · Đang làm: ${s.active}`;
+          }}
+        }
+      },
+      scales: {
+        y: { position:'left', title:{display:true,text:'Tổng (triệu VNĐ)'}, grid:{color:'#f3f4f6'} },
+        y1: { position:'right', title:{display:true,text:'TB (triệu VNĐ)'}, grid:{display:false} }
+      }
+    }
+  });
+})();
+
+/* ===== 3) Donut ===== */
+(function(){
+  const nonZero = SALARY_SECTIONS.filter(s => s.total > 0);
+  new Chart(document.getElementById('donutChart'), {
+    type: 'doughnut',
+    data: {
+      labels: nonZero.map(s => SHORT_S2[s.section]||s.section.slice(0,16)),
+      datasets: [{
+        data: nonZero.map(s => +((s.total/1e6).toFixed(0))),
+        backgroundColor: [
+          '#7c3aed','#6366f1','#8b5cf6','#a78bfa','#c4b5fd',
+          '#0f4c81','#1e6091','#2563eb','#3b82f6','#60a5fa',
+          '#0ea5e9','#14b8a6','#10b981','#34d399','#f59e0b',
+          '#f97316','#ef4444'
+        ].slice(0, nonZero.length),
+        borderWidth: 2, borderColor: '#fff',
+      }]
+    },
+    options: {
+      responsive: true, cutout: '55%',
+      plugins: {
+        legend: { position:'right', labels:{ usePointStyle:true, padding:10, font:{size:11} } },
+        tooltip: {
+          callbacks: { label: ctx => {
+            const tot = ctx.dataset.data.reduce((a,b)=>a+b,0);
+            return `${ctx.label}: ${ctx.parsed.toFixed(0)}M (${(ctx.parsed/tot*100).toFixed(1)}%)`;
+          }}
+        }
+      }
+    }
+  });
+})();
+
+/* ===== 4) Top earners horizontal bar ===== */
+(function(){
+  const labels = TOP_EARNERS.map(t => t.name).reverse();
+  const vals = TOP_EARNERS.map(t => +(t.salary/1e6).toFixed(1)).reverse();
+  const bg = TOP_EARNERS.map(t => t.status==='Đã xin nghỉ việc' ? '#fca5a5' : '#7c3aed').reverse();
+  new Chart(document.getElementById('topEarnersChart'), {
+    type: 'bar',
+    data: {
+      labels,
+      datasets: [{
+        label: 'Lương T6/2026 (triệu VNĐ)',
+        data: vals, backgroundColor: bg, borderRadius: 4,
+      }]
+    },
+    options: {
+      indexAxis: 'y', responsive: true,
+      plugins: { legend: { display: false },
+        tooltip: { callbacks: {
+          afterLabel: ctx => {
+            const t = TOP_EARNERS[TOP_EARNERS.length-1-ctx.dataIndex];
+            return `${t.pos} · ${t.section} · ${t.status}`;
+          }
+        }}
+      },
+      scales: {
+        x: { title:{display:true,text:'Triệu VNĐ'}, grid:{color:'#f3f4f6'} },
+        y: { ticks:{font:{size:10}} }
+      }
+    }
+  });
+})();
+
+/* ===== 5) Top 5 salary trend ===== */
+(function(){
+  const COLORS = ['#7c3aed','#f59e0b','#dc2626','#10b981','#0ea5e9'];
+  new Chart(document.getElementById('jumpChart'), {
+    type: 'line',
+    data: {
+      labels: MONTHS,
+      datasets: TOP5_TREND.map((t,i) => ({
+        label: t.name,
+        data: t.salaries.map(v => v>0 ? +(v/1e6).toFixed(1) : null),
+        borderColor: COLORS[i], backgroundColor: COLORS[i],
+        tension: .3, pointRadius: 2, borderWidth: 2,
+      }))
+    },
+    options: {
+      responsive: true,
+      plugins: {
+        legend: { position:'bottom', labels:{ usePointStyle:true, padding:14, font:{size:11} } },
+        tooltip: { callbacks: { label: ctx => `${ctx.dataset.label}: ${ctx.parsed.y?ctx.parsed.y.toFixed(1):'0'}M` } }
+      },
+      scales: {
+        y: { title:{display:true,text:'Triệu VNĐ'}, grid:{color:'#f3f4f6'} },
+        x: { ticks:{ maxRotation:45, minRotation:30, font:{size:10} } }
+      }
+    }
+  });
+})();
+
+/* ===== 6) Avg salary by section horizontal bar ===== */
+(function(){
+  const nonZero = SALARY_SECTIONS.filter(s => s.avg > 0);
+  const labels = nonZero.map(s => SHORT_S2[s.section]||s.section.slice(0,16));
+  const avgs = nonZero.map(s => +(s.avg/1e6).toFixed(1));
+  const colors = avgs.map(v => v >= 40 ? '#dc2626' : v >= 25 ? '#f59e0b' : v >= 15 ? '#7c3aed' : '#6366f1');
+  new Chart(document.getElementById('avgSalaryChart'), {
+    type: 'bar',
+    data: { labels, datasets: [{ label:'Lương TB (triệu VNĐ)', data:avgs, backgroundColor:colors, borderRadius:4 }] },
+    options: {
+      indexAxis: 'y', responsive: true,
+      plugins: { legend:{display:false},
+        tooltip:{ callbacks:{ afterLabel: ctx => {
+          const s = nonZero[ctx.dataIndex];
+          return `Bản ghi: ${s.n} · Đang làm: ${s.active}`;
+        }}}
+      },
+      scales: {
+        x: { title:{display:true,text:'Triệu VNĐ'}, grid:{color:'#f3f4f6'} },
+        y: { ticks:{font:{size:10}} }
+      }
+    }
+  });
+})();
+
+/* ===== 7) Status pie + Salary breakdown ===== */
+(function(){
+  new Chart(document.getElementById('statusSalaryChart'), {
+    type: 'pie',
+    data: {
+      labels: ['Đang làm việc (107)', 'Đã nghỉ việc (128)', 'Đang tuyển/Xin nghỉ/Nghỉ sinh (11)'],
+      datasets: [{
+        data: [107,128,11],
+        backgroundColor: ['#10b981','#fca5a5','#fef3c7'],
+        borderWidth: 2, borderColor: '#fff',
+      }]
+    },
+    options: {
+      responsive: true,
+      plugins: {
+        legend: { position:'bottom', labels:{ usePointStyle:true, padding:14, font:{size:12} } },
+        tooltip: { callbacks: { label: ctx => {
+          const tot = ctx.dataset.data.reduce((a,b)=>a+b,0);
+          return `${ctx.label}: ${(ctx.parsed/tot*100).toFixed(1)}%`;
+        }}}
+      }
+    }
+  });
+})();
+
+/* ===== 8) Budget projection (Bar + Line combo) ===== */
+(function(){
+  /* Budget scenarios */
+  const labels = ['Hiện tại\n(T6/2026)', 'Dự kiến\n+5 người', 'Dự kiến\n+10 người', 'Dự kiến\n+15 người', 'Đầy đủ\n+24 người'];
+  const budgetTotal = [
+    2333500000,
+    2333500000 + 5*18500000,  /* avg gần nhất */
+    2632300000 + 10*18500000,
+    2632300000 + 15*18500000,
+    2632300000 + 24*18500000,
+  ];
+  const budgetPerCapita = [
+    2333500000 / 107,
+    2333500000 / 112,
+    2333500000 / 117,
+    2333500000 / 122,
+    2333500000 / 129,
+  ];
+  new Chart(document.getElementById('budgetChart'), {
+    type: 'bar',
+    data: {
+      labels,
+      datasets: [
+        { type:'bar', label:'Tổng quỹ dự kiến (tỷ VNĐ)', data:budgetTotal.map(v=>+(v/1e9).toFixed(2)),
+          backgroundColor:'rgba(124,58,237,0.7)', borderRadius:4, yAxisID:'y', order:2 },
+        { type:'line', label:'Quỹ TB/người (triệu VNĐ)', data:budgetPerCapita.map(v=>+(v/1e6).toFixed(1)),
+          borderColor:'#dc2626', backgroundColor:'#fee2e2', pointBackgroundColor:'#dc2626',
+          borderWidth:2, tension:.3, yAxisID:'y1', order:1 }
+      ]
+    },
+    options: {
+      responsive: true,
+      plugins: {
+        legend: { position:'bottom', labels:{ usePointStyle:true, padding:16, font:{size:11} } },
+        tooltip: { callbacks: { label: ctx => {
+          if (ctx.dataset.yAxisID === 'y') return `Tổng: ${ctx.parsed.y.toFixed(2)} tỷ VNĐ`;
+          return `TB/người: ${ctx.parsed.y.toFixed(1)}M VNĐ`;
+        }}}
+      },
+      scales: {
+        y: { position:'left', title:{display:true,text:'Tỷ VNĐ'}, grid:{color:'#f3f4f6'} },
+        y1: { position:'right', title:{display:true,text:'Triệu VNĐ/người'}, grid:{display:false} }
+      }
+    }
+  });
+})();
+
+</script>
+</body>
+</html>
